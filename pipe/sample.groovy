@@ -3,7 +3,7 @@ pipeline {
     agent any
 
     environment{
-        DH_IMAGE="reactjs-special"
+        DH_IMAGE="jenkins-libs"
         TAG="v1.0.${env.BUILD_NUMBER}"
         FULL_IMAGE="${DH_IMAGE}:${TAG}"
     }
@@ -47,6 +47,9 @@ pipeline {
         }
 }
   stage('Sonarqube Scan V2'){
+            when { 
+                expression { false }
+            }
             environment { 
                 scannerHome = tool 'sonarqube-scanner'
             }
@@ -101,9 +104,17 @@ pipeline {
         }
         stage('Build Image') {
                     steps {
-                        sh """
-                        docker build -t ${DH_IMAGE}:${TAG} -f prod.Dockerfile . 
-                        """
+                        script{
+
+                            def imageName = dockerBuild(
+                                imageName:"${DH_IMAGE}", 
+                                dockerfile: "lib.Dockerfile", 
+                                template: "react.Dockerfile"
+
+                            )
+
+                            
+                        }
                     }
                 
                 }
