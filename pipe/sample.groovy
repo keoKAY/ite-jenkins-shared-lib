@@ -48,7 +48,7 @@ pipeline {
 }
   stage('Sonarqube Scan V2'){
             environment { 
-                sonarHome = tool 'sonarqube-scanner'
+                scannerHome = tool 'sonarqube-scanner'
             }
             steps{
              script{
@@ -58,7 +58,7 @@ pipeline {
                 sonarScanV2(
                      projectName: "${name}", 
                      projectKey:"${key}" , 
-                     projectVersion: "${version}". 
+                     projectVersion: "${version}", 
                      command: "${scannerHome}/bin/sonar-scanner -Dsonar.projectKey=${key}  "
 
                    )
