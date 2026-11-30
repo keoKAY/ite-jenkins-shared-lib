@@ -1,9 +1,9 @@
 // sonarScanV2.groovy
 def call(Map config = [:]){
 
-    def name = config.projectName 
+    //def name = config.projectName 
     def key = config.projectKey 
-    def version = config.projectVersion 
+    //def version = config.projectVersion 
     def command = config.command 
 
     if(!key || !command ){
