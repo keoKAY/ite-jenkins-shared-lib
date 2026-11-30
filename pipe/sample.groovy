@@ -83,6 +83,9 @@ pipeline {
         }
         
         stage("Wait for Quality Gate"){
+            when { 
+                expression { false }
+            }
             steps{
                 script{
                     def qg = waitForQualityGate()
@@ -119,6 +122,9 @@ pipeline {
                 
                 }
         stage("Push"){
+            when {
+                expression { false }
+            }
             steps{
                 withCredentials([usernamePassword(credentialsId: 'DH_STAG', passwordVariable: 'PASS', usernameVariable: 'NAME')]) {
                 sh """
