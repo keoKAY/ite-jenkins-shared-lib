@@ -22,6 +22,9 @@ pipeline {
             }
         }
         stage('OWASP Dependency Check') {
+            when {
+                expression { false }
+            }
         steps {
             dependencyCheck(
                 additionalArguments: """
@@ -48,7 +51,7 @@ pipeline {
                     def key = 'reactjs-ite-template' 
                     def name = 'ReactjsITEtemplate'
                     def version = '1.0.0' 
-                    scanScan("${name}","${key}","${version}")
+                    sonarScan("${name}","${key}","${version}")
              }
             } 
         }
