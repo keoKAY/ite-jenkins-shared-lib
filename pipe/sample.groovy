@@ -1,3 +1,4 @@
+@Library('ite-jenkins-shared-lib@main') _
 pipeline {
     agent any
 
@@ -45,7 +46,29 @@ pipeline {
             )
         }
 }
+  stage('Sonarqube Scan V2'){
+            environment { 
+                sonarHome = tool 'sonarqube-scanner'
+            }
+            steps{
+             script{
+                def key = "reactjs-test"
+                def version = "1.0.0"
+                def name = "Reactjs-Test"
+                sonarScanV2(
+                     projectName: "${name}", 
+                     projectKey:"${key}" , 
+                     projectVersion: "${version}". 
+                     command: "${scannerHome}/bin/sonar-scanner -Dsonar.projectKey=${key}  "
+
+                   )
+             }
+            } 
+        }
         stage('Sonarqube Scan '){
+            when { 
+                expression { false }
+            }
             steps{
              script{
                     def key = 'reactjs-ite-template' 
